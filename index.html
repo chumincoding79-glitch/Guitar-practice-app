@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>올인원 통기타 코드북 & 곡 라이브러리 | Acoustic Guitar Chord Book</title>
+  <meta name="description" content="통기타 연주 중 즉시 운지법과 소리를 확인할 수 있는 올인원 84 코드 치트시트 & 스포티파이 스타일 곡 라이브러리">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 1. 탑 네비게이션 헤더 -->
+  <header class="top-header">
+    <div class="brand-section">
+      <div class="brand-logo-icon">🎸</div>
+      <div class="brand-title-group">
+        <h1>
+          통기타 코드북 &amp; 라이브러리
+          <span class="brand-tag">PRO</span>
+        </h1>
+        <div class="brand-sub">All-in-One Acoustic Guitar Chord Book &amp; Song Library</div>
+      </div>
+    </div>
+
+    <!-- 중앙 뷰 전환 네비게이션 -->
+    <nav class="nav-tabs-group" aria-label="메인 뷰 전환">
+      <button id="btn-nav-library" class="nav-tab-btn active" title="내 곡 플레이리스트 연주 모드">
+        <span>🎵</span> 내 곡 라이브러리
+      </button>
+      <button id="btn-nav-cheatsheet" class="nav-tab-btn" title="84개 전체 코드 치트시트 탐색">
+        <span>📖</span> 84 전체 코드
+      </button>
+    </nav>
+
+    <!-- 우측 연주자 도구 (볼륨, 스트로크 속도, 확대 뷰, 테마) -->
+    <div class="header-tools">
+      <div class="tool-control-group" title="통기타 마스터 볼륨">
+        <span>🔊</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8">
+        <span id="volume-value">80%</span>
+      </div>
+
+      <div class="tool-control-group" title="스트로크 긁는 속도">
+        <span>⚡ 속도</span>
+        <input type="range" id="strum-speed-slider" min="15" max="80" step="5" value="30">
+        <span id="strum-speed-value">30ms</span>
+      </div>
+
+      <button id="btn-stage-mode-toggle" class="btn-icon-circle" title="확대 뷰 모드 (전체화면 지판 / 단축키 F)">
+        <span>🔍</span>
+      </button>
+
+      <button id="btn-theme-toggle" class="btn-icon-circle" title="다크/라이트 테마 전환">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. 메인 앱 컨테이너 -->
+  <main class="app-container">
+
+    <!-- A. 라이브러리 뷰 (스포티파이 스타일 레이아웃) -->
+    <div id="view-library" class="view-library-layout">
+      
+      <!-- [좌측] 내 곡 라이브러리 사이드바 -->
+      <aside class="sidebar-library">
+        <div class="sidebar-header">
+          <div class="sidebar-title-box">
+            <span>📚</span>
+            <span>내 곡 라이브러리</span>
+          </div>
+          <button id="btn-new-song" class="btn-primary-pill" title="새로운 곡 만들기">
+            <span>+</span> 새 곡
+          </button>
+        </div>
+
+        <div id="playlist-items-container" class="playlist-items-wrapper">
+          <!-- JS로 동적 렌더링 (유이카-있잖아, 캐논, 사용자 곡 등) -->
+        </div>
+      </aside>
+
+      <!-- [중앙] 곡 상세 및 코드 순서 덱 (Song Deck) -->
+      <section class="main-song-workspace">
+        <!-- 곡 정보 카드 -->
+        <div class="song-header-card">
+          <div class="song-title-row">
+            <input type="text" id="song-title-input" class="song-title-input" value="유이카 (Yuika) - 있잖아" placeholder="곡 제목을 입력하세요">
+            <button id="btn-delete-song" class="btn-danger-outline" title="현재 곡 삭제">삭제</button>
+          </div>
+
+          <div class="song-memo-row">
+            <label class="memo-label" for="song-memo-input">곡 메모 (카포 위치 / 주법 / 연주 팁)</label>
+            <input type="text" id="song-memo-input" class="song-memo-input" placeholder="예: 카포 1프렛 / 핑거스타일 T-1-2-3 / 후렴 스트로크">
+          </div>
+        </div>
+
+        <!-- 시퀀스 연주 컨트롤 바 -->
+        <div class="playback-bar">
+          <div class="playback-buttons">
+            <button id="btn-prev-chord" class="btn-playback-nav" title="이전 코드 (단축키 ←)">◀</button>
+            <button id="btn-play-sequence" class="btn-playback-main" title="전체 순서대로 자동 재생 및 연습">
+              ▶ 전체 순서대로 연습 (Play)
+            </button>
+            <button id="btn-next-chord" class="btn-playback-nav" title="다음 코드 (단축키 →)">▶</button>
+          </div>
+
+          <div class="playback-options">
+            <button id="btn-loop-toggle" class="btn-toggle-loop active" title="반복 재생 여부">
+              🔁 루프 반복
+            </button>
+            <div class="tool-control-group">
+              <span>⏱ 코드 간격</span>
+              <input type="range" id="tempo-slider" min="1.0" max="5.0" step="0.2" value="2.4">
+              <span id="tempo-display">2.4초</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 코드 시퀀스 덱 (연주 순서 타임라인) -->
+        <div class="sequence-deck-section">
+          <div class="deck-section-header">
+            <div class="deck-section-title">
+              <span>🎼</span>
+              <span>연주 순서 코드 진행</span>
+            </div>
+            <div class="deck-shortcut-hint">
+              💡 팁: <strong>Space</strong>(현재 코드 소리) · <strong>← / →</strong>(코드 이동)
+            </div>
+          </div>
+
+          <!-- 코드 카드들이 순서대로 쌓이는 그리드 -->
+          <div id="chord-sequence-container" class="chord-sequence-grid">
+            <!-- JS 동적 렌더링 -->
+          </div>
+
+          <!-- 코드 추가 버튼 -->
+          <button id="btn-add-chord-modal-open" class="btn-add-chord-card" title="84개 전체 코드에서 선택하여 추가">
+            <span>+</span>
+            <div>새 코드 추가하기 (84개 코드에서 선택)</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- [우측] 고해상도 SVG 지판 & 사운드 디테일 패널 -->
+      <aside class="sidebar-fretboard-detail">
+        <div class="detail-chord-header">
+          <div class="detail-top-row">
+            <h2 id="chord-display-name" class="detail-chord-title">C</h2>
+            <span id="chord-category-badge" class="detail-cat-badge">기본 메이저</span>
+          </div>
+          <div id="chord-tones-display" class="detail-tones-row">
+            <!-- 구성음 렌더링 -->
+          </div>
+          <button id="btn-easy-mode-toggle" class="btn-easy-mode-toggle" style="display: none;" title="바레 코드를 잡기 쉬운 약식 형태로 전환">
+            ⚡ 약식(초보자) 운지 보기
+          </button>
+        </div>
+
+        <!-- 대형 SVG 지판 캔버스 -->
+        <div class="fretboard-canvas-box">
+          <div id="fretboard-svg-container">
+            <!-- SVG 동적 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 사운드 액션 버튼들 -->
+        <div class="detail-audio-actions">
+          <button id="btn-strum-down" class="btn-audio-action primary" title="위에서 아래로 6현 다운 스트로크 (단축키 Space)">
+            <span>🎸</span> 스트로크 연주 (소리 듣기)
+          </button>
+          <button id="btn-arpeggio" class="btn-audio-action" title="현을 하나씩 순차적으로 튕기기 (단축키 A)">
+            <span>♫</span> 아르페지오
+          </button>
+          <button id="btn-strum-up" class="btn-audio-action" title="아래에서 위로 업 스트로크">
+            <span>⟲</span> 업 스트로크
+          </button>
+        </div>
+
+        <!-- 운지 팁 가이드 카드 -->
+        <div class="chord-tip-card">
+          <div class="tip-header">
+            <span>💡</span>
+            <span>연주 팁 &amp; 운지 요령</span>
+          </div>
+          <p id="chord-tip-content" class="tip-content">
+            손가락을 세우고 다른 줄에 닿지 않도록 주의하세요.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- B. 84개 전체 코드 치트시트 뷰 -->
+    <div id="view-cheatsheet" class="view-cheatsheet-layout">
+      <div class="cheatsheet-toolbar">
+        <div class="cs-search-row">
+          <div class="cs-search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="chord-search-input" placeholder="코드명 실시간 검색 (예: C, F#m, m7, sus4, add9, C/G 등)  [단축키: /]">
+          </div>
+          <div id="cheatsheet-count" class="cs-count-label">총 84개 코드</div>
+        </div>
+
+        <!-- 카테고리 필터 탭 -->
+        <div id="category-tabs-container" class="category-tabs-row">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 84개 코드 바둑판 그리드 -->
+      <div id="cheatsheet-grid" class="cheatsheet-grid">
+        <!-- JS 동적 렌더링 -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 3. 코드 추가 팝업 모달 (84개 전체 코드 중 선택) -->
+  <div id="add-chord-modal" class="modal-backdrop">
+    <div class="modal-content-card">
+      <div class="modal-header">
+        <div class="modal-title">곡에 추가할 코드 선택 (84개 전체)</div>
+        <button id="modal-close-btn" class="btn-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-search-box">
+          <input type="text" id="modal-search-input" placeholder="코드 검색 (예: Am, G/B, Dsus4...)">
+        </div>
+        <div id="modal-category-tabs" class="modal-category-tabs">
+          <!-- 카테고리 탭 -->
+        </div>
+        <div id="modal-chord-grid" class="modal-chord-grid">
+          <!-- 코드 목록 카드 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 확대 뷰 모드 오버레이 (Stage Zen Mode) -->
+  <div id="stage-mode-overlay" class="stage-mode-overlay">
+    <div class="stage-header">
+      <button id="btn-stage-close" class="btn-stage-close" title="확대 뷰 닫기 (ESC)">✕</button>
+    </div>
+    <div class="stage-content-box">
+      <div id="stage-chord-name" class="stage-chord-name">C</div>
+      <div id="stage-chord-tones" class="stage-chord-tones">구성음: C - E - G</div>
+      <div id="stage-fretboard-container" class="stage-fretboard-canvas">
+        <!-- 대형 SVG 지판 동적 로드 -->
+      </div>
+      <div class="stage-hint">
+        💡 <strong>Space</strong>: 스트로크 소리 듣기 | <strong>← / →</strong>: 코드 전환 | <strong>ESC</strong>: 확대 모드 나가기
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 하단 푸터 (MADE IN 추민 크레딧 및 단축키 안내) -->
+  <footer class="app-footer">
+    <div class="footer-credit">
+      MADE IN <strong>추민</strong>
+    </div>
+
+    <div class="footer-shortcuts">
+      <span><span class="shortcut-badge">Space</span> 스트로크</span>
+      <span><span class="shortcut-badge">←/→</span> 코드 이동</span>
+      <span><span class="shortcut-badge">A</span> 아르페지오</span>
+      <span><span class="shortcut-badge">E</span> 약식 운지</span>
+      <span><span class="shortcut-badge">F</span> 확대 모드</span>
+      <span><span class="shortcut-badge">/</span> 검색</span>
+    </div>
+  </footer>
+
+  <!-- 6. 알림 토스트 메시지 -->
+  <div id="app-toast" class="app-toast">알림 메시지</div>
+
+  <!-- Scripts -->
+  <script src="js/chords-data.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/fretboard-renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

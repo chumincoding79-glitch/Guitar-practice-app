@@ -1,0 +1,1388 @@
+/* ==========================================================================
+   All-in-One Acoustic Guitar Chord Book & Song Library
+   Spotify-style Modern Acoustic Theme & Responsive Stylesheet
+   ========================================================================== */
+
+/* 1. 디자인 시스템 토큰 & CSS 변수 */
+:root {
+  /* 다크 모드 (기본 Spotify 스타일) */
+  --bg-main: #121212;
+  --bg-sidebar: #0f0f10;
+  --bg-card: #181818;
+  --bg-card-hover: #222222;
+  --bg-card-active: #2a2a2a;
+  --bg-input: #242424;
+  --border-color: #2c2c2e;
+  --border-focus: #10b981;
+
+  --text-main: #ffffff;
+  --text-sub: #b3b3b3;
+  --text-muted: #737373;
+  --text-inverse: #000000;
+
+  --accent-color: #10b981;
+  --accent-hover: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.25);
+  --accent-secondary: #f59e0b;
+
+  --fretboard-wood-1: #281d17;
+  --fretboard-wood-2: #160e0a;
+  --fretboard-border: #473226;
+  --fret-wire: #94a3b8;
+  --string-color: #d1d5db;
+  --string-label: #9ca3af;
+  --finger-pin-color: #2563eb;
+  --thumb-pin-color: #d97706;
+  --barre-color: #10b981;
+  --mute-color: #ef4444;
+  --mute-bg: rgba(239, 68, 68, 0.2);
+  --open-color: #10b981;
+  --open-bg: rgba(16, 185, 129, 0.2);
+
+  --mini-wood: #201712;
+  --mini-border: #3b291e;
+  --mini-fret: #64748b;
+  --mini-string: #cbd5e1;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.6);
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --topbar-height: 64px;
+}
+
+/* 화이트 모드 (Clean Acoustic White) */
+[data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-sidebar: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-card-active: #e2e8f0;
+  --bg-input: #ffffff;
+  --border-color: #e2e8f0;
+  --border-focus: #10b981;
+
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --accent-color: #059669;
+  --accent-hover: #047857;
+  --accent-glow: rgba(5, 150, 105, 0.2);
+  --accent-secondary: #d97706;
+
+  --fretboard-wood-1: #3b2a21;
+  --fretboard-wood-2: #241711;
+  --fretboard-border: #5a4133;
+  --fret-wire: #cbd5e1;
+  --string-color: #e2e8f0;
+  --string-label: #64748b;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. 기본 리셋 및 글로벌 스타일 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+input, textarea {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--border-focus);
+}
+
+/* 3. 탑바 네비게이션 헤더 */
+.top-header {
+  height: var(--topbar-height);
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo-icon {
+  font-size: 26px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.brand-title-group h1 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nav-tabs-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-input);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+}
+
+.nav-tab-btn {
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.nav-tab-btn.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tool-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-input);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.tool-control-group input[type="range"] {
+  width: 70px;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.btn-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.btn-icon-circle:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+/* 4. 메인 작업 레이아웃 */
+.app-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+/* 라이브러리 뷰 (3단 반응형 그리드) */
+.view-library-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 400px;
+  width: 100%;
+  height: 100%;
+}
+
+/* 5. 좌측 사이드바 (Spotify 스타일 내 라이브러리) */
+.sidebar-library {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-title-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.btn-primary-pill {
+  padding: 6px 12px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 6px var(--accent-glow);
+}
+
+.btn-primary-pill:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.02);
+}
+
+.playlist-items-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.playlist-item:hover {
+  background-color: var(--bg-card);
+}
+
+.playlist-item.active {
+  background-color: var(--bg-card-active);
+  border-left: 3px solid var(--accent-color);
+}
+
+.playlist-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.playlist-item.active .playlist-item-icon {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.playlist-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-item-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 6. 중앙: 곡 상세 및 코드 시퀀스 덱 (Song Deck) */
+.main-song-workspace {
+  background-color: var(--bg-main);
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.song-header-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.song-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.song-title-input {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  flex: 1;
+}
+
+.song-title-input:hover {
+  border-color: var(--border-color);
+}
+
+.song-title-input:focus {
+  background-color: var(--bg-input);
+  border-color: var(--border-focus);
+}
+
+.btn-danger-outline {
+  padding: 6px 12px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-danger-outline:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+.song-memo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.memo-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.song-memo-input {
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-sub);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+/* 시퀀스 플레이어 컨트롤 바 */
+.playback-bar {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.playback-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-playback-main {
+  padding: 9px 20px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 10px var(--accent-glow);
+}
+
+.btn-playback-main.playing {
+  background-color: #ef4444;
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-playback-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.btn-playback-nav:hover {
+  background-color: var(--border-color);
+}
+
+.playback-options {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.btn-toggle-loop {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-toggle-loop.active {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background-color: var(--accent-glow);
+}
+
+/* 코드 시퀀스 카드 덱 (타임라인) */
+.sequence-deck-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deck-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.deck-section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-shortcut-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chord-sequence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  min-height: 120px;
+}
+
+.sequence-chord-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.sequence-chord-card:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.sequence-chord-card.active {
+  background: linear-gradient(180deg, var(--bg-card-active), var(--bg-card));
+  border-color: var(--accent-color);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.card-order-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+}
+
+.sequence-chord-card.active .card-order-badge {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.card-chord-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin: 6px 0 2px;
+  letter-spacing: -0.02em;
+}
+
+.card-category-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.card-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-card-move, .btn-card-del {
+  padding: 4px 6px;
+  font-size: 11px;
+  border-radius: 4px;
+  color: var(--text-sub);
+  background-color: var(--bg-input);
+}
+
+.btn-card-move:hover:not(:disabled) {
+  background-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-card-move:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-card-del:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.btn-add-chord-card {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  min-height: 120px;
+}
+
+.btn-add-chord-card:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background-color: var(--accent-glow);
+}
+
+.btn-add-chord-card span {
+  font-size: 26px;
+}
+
+.empty-deck-notice {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  background-color: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+/* 7. 우측: 고해상도 SVG 지판 & 사운드 디테일 패널 */
+.sidebar-fretboard-detail {
+  background-color: var(--bg-sidebar);
+  border-left: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-chord-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.detail-chord-title {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.detail-cat-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-card-active);
+  color: var(--accent-color);
+  border: 1px solid var(--border-color);
+}
+
+.detail-tones-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.tone-pill {
+  background-color: var(--bg-input);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-easy-mode-toggle {
+  align-self: center;
+  padding: 6px 14px;
+  background-color: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.btn-easy-mode-toggle:hover {
+  background-color: rgba(245, 158, 11, 0.25);
+}
+
+.btn-easy-mode-toggle.active {
+  background-color: #f59e0b;
+  color: #000000;
+}
+
+/* SVG 지판 캔버스 영역 */
+.fretboard-canvas-box {
+  background: radial-gradient(circle at center, var(--bg-card), var(--bg-sidebar));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.guitar-fretboard-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+}
+
+/* 현 진동 애니메이션 */
+@keyframes stringVibrate {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-2px); stroke: #38bdf8; }
+  50% { transform: translateY(2px); stroke: #38bdf8; }
+  75% { transform: translateY(-1px); stroke: #bae6fd; }
+  100% { transform: translateY(0); }
+}
+
+.guitar-fretboard-svg .vibrating {
+  animation: stringVibrate 0.35s ease-out;
+}
+
+.interactive-guitar-string:hover .string-visual {
+  stroke: var(--accent-color);
+  filter: drop-shadow(0 0 3px var(--accent-color));
+}
+
+/* 사운드 트리거 버튼들 */
+.detail-audio-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-audio-action {
+  padding: 10px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.btn-audio-action:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.btn-audio-action.primary {
+  grid-column: 1 / -1;
+  background-color: var(--accent-color);
+  border-color: transparent;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+  box-shadow: 0 3px 12px var(--accent-glow);
+}
+
+.btn-audio-action.primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* 운지 팁 가이드 카드 */
+.chord-tip-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip-header {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tip-content {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+/* 8. 84개 전체 코드 치트시트 모드 */
+.view-cheatsheet-layout {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px 30px;
+}
+
+.cheatsheet-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cs-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cs-search-box {
+  position: relative;
+  flex: 1;
+  max-width: 450px;
+}
+
+.cs-search-box input {
+  width: 100%;
+  padding: 10px 16px 10px 38px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.cs-search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.cs-count-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.category-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.category-tab-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.category-tab-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+.category-tab-btn.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.cat-count {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* 84 코드 그리드 */
+.cheatsheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.cheatsheet-chord-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cheatsheet-chord-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.cheatsheet-chord-card.active {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.cs-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-card-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.cs-card-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--bg-input);
+  color: var(--text-muted);
+}
+
+.cs-card-fretboard {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mini-fretboard-svg {
+  width: 120px;
+  height: 135px;
+}
+
+.cs-card-tones {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cs-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+}
+
+.btn-cs-play, .btn-cs-add {
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bg-input);
+  color: var(--text-sub);
+}
+
+.btn-cs-play:hover {
+  color: var(--accent-color);
+  background-color: var(--bg-card-hover);
+}
+
+.btn-cs-add:hover {
+  color: #ffffff;
+  background-color: var(--accent-color);
+}
+
+/* 9. 코드 추가 모달 다이얼로그 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.btn-modal-close {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.btn-modal-close:hover {
+  color: var(--text-main);
+}
+
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-search-box input {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.modal-category-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.modal-tab-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-input);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.modal-tab-btn.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.modal-chord-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.modal-chord-card {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.modal-chord-card:hover {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: transparent;
+  transform: scale(1.04);
+}
+
+.modal-chord-card:hover .mcc-cat {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mcc-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.mcc-cat {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 10. 확대 뷰 (Stage Mode Overlay) */
+.stage-mode-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.stage-header {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-stage-close {
+  font-size: 24px;
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.stage-chord-name {
+  font-size: 56px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.stage-chord-tones {
+  font-size: 16px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.stage-fretboard-canvas {
+  width: 100%;
+  max-width: 460px;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.7));
+}
+
+.stage-hint {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+/* 11. 하단 푸터 (MADE IN 추민 크레딧) */
+.app-footer {
+  height: 38px;
+  background-color: var(--bg-sidebar);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  z-index: 90;
+}
+
+.footer-credit {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-credit strong {
+  color: var(--accent-color);
+  font-weight: 900;
+}
+
+.footer-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shortcut-badge {
+  background-color: var(--bg-input);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+/* 12. 알림 토스트 */
+.app-toast {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid #334155;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 500;
+}
+
+.app-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* 13. 반응형 미디어 쿼리 */
+@media (max-width: 1180px) {
+  .view-library-layout {
+    grid-template-columns: 240px 1fr 340px;
+  }
+}
+
+@media (max-width: 960px) {
+  .view-library-layout {
+    grid-template-columns: 220px 1fr;
+  }
+  .sidebar-fretboard-detail {
+    display: none; /* 모바일/태블릿에서는 모달 또는 탭으로 대체 가능 */
+  }
+}
+
+@media (max-width: 768px) {
+  .view-library-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-library {
+    display: none;
+  }
+  .top-header {
+    padding: 0 12px;
+  }
+  .brand-sub, .tool-control-group {
+    display: none;
+  }
+}
